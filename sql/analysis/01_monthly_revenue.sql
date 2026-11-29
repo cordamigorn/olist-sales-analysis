@@ -72,4 +72,5 @@ ORDER BY order_year;
 -- * Peak: November 2017, revenue +53.6% vs October 2017, most likely driven by
 --   Black Friday. December 2017 fell back.
 -- * Growth: 2017 shows a steady ramp-up from about 750 orders in January;
---   query 1.3 compares January–August 2017 with the same months of 2018.
+--   query 1.3 compares January–August 2017 with the same months of 2018:
+--   3,472,898.25 -> 8,451,584.77 BRL, +143.4% (about 2.4x).

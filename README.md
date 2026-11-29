@@ -25,6 +25,7 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 
 1. **Black Friday peak:** revenue peaked in November 2017, **+53.6% vs October**, then fell back in December. ([analysis 1](sql/analysis/01_monthly_revenue.sql))
 2. **Incomplete edge months:** Sep–Dec 2016 have only 1–265 delivered orders and November 2016 is missing, so trend comparisons start in January 2017.
+3. **Year-over-year growth:** January–August revenue grew from **3.47M to 8.45M BRL (+143%, about 2.4x)** between 2017 and 2018. Same months are compared because 2018 data ends in August. ([analysis 1](sql/analysis/01_monthly_revenue.sql))
 
 _More insights are added as each analysis is completed._
 
