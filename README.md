@@ -29,6 +29,8 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 
 4. **Same top 3, new leader:** bed_bath_table, health_beauty and watches_gifts were the top 3 categories in both 2017 and 2018, but **health_beauty moved from 2nd to 1st**: its Jan–Aug 2018 revenue (866.8K BRL) was **60% higher than all of 2017**. ([analysis 2](sql/analysis/02_category_revenue.sql))
 5. **Uncategorized products matter:** products without an English category name bring **203.4K BRL (1.32% of revenue)**, more than whole categories such as electronics, so the analysis keeps them with a LEFT JOIN instead of dropping them. ([analysis 2](sql/analysis/02_category_revenue.sql))
+6. **Two states carry the business:** São Paulo (5.77M BRL) and Rio de Janeiro (2.06M BRL) together bring **more than half of delivered revenue**; São Paulo state alone has 40,501 delivered orders, over 3x any other state. ([analysis 3](sql/analysis/03_state_city_revenue.sql))
+7. **Revenue concentrates in capitals:** São Paulo city (2.11M BRL) earns about **2x Rio de Janeiro city** and about **10x Campinas**, the second city of its own state, so a pickup point in each state capital would cover most demand. ([analysis 3](sql/analysis/03_state_city_revenue.sql))
 
 _More insights are added as each analysis is completed._
 
