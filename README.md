@@ -32,6 +32,9 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 6. **Two states carry the business:** São Paulo (5.77M BRL) and Rio de Janeiro (2.06M BRL) together bring **more than half of delivered revenue**; São Paulo state alone has 40,501 delivered orders, over 3x any other state. ([analysis 3](sql/analysis/03_state_city_revenue.sql))
 7. **Revenue concentrates in capitals:** São Paulo city (2.11M BRL) earns about **2x Rio de Janeiro city** and about **10x Campinas**, the second city of its own state, so a pickup point in each state capital would cover most demand. ([analysis 3](sql/analysis/03_state_city_revenue.sql))
 
+8. **Estimates are very conservative:** **91.9% of delivered orders arrive before the estimated date** and only 1.3% on the exact day. About 6.8% are late, and almost half of those (3.0% of all orders) are **8+ days late**. ([analysis 4](sql/analysis/04_delivery_delay.sql))
+9. **Late deliveries hit the North and Northeast:** the 7 slowest states are all in the North/Northeast; delivery to Pará takes **23.7 days** on average, and late orders to Ceará are **15.2 days late**. Distance from São Paulo, where most sellers are, is the likely cause (to be checked with seller location). ([analysis 4](sql/analysis/04_delivery_delay.sql))
+
 _More insights are added as each analysis is completed._
 
 ## Data model
