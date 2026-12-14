@@ -22,11 +22,16 @@ FROM (	SELECT order_id, COUNT(*) AS review_count
 		GROUP BY order_id
 		HAVING COUNT(*) > 1) AS multi;
 
+-- Result: 547 orders have more than one review, which is why scores are
+-- averaged per order before joining.
+
 
 /* 5.0b · Orders in the set with no review ------------------------------- */
 SELECT COUNT(*) AS orders_without_review
 FROM order_reviews orev RIGHT JOIN orders o ON orev.order_id = o.order_id
 WHERE orev.order_id IS NULL AND order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;
+
+-- Result: 646 delivered orders have no review and are left out.
 
 
 /* 5.1 · Late vs not late ------------------------------------------------- */
@@ -45,6 +50,9 @@ SELECT delivery_group, COUNT(*) AS order_count, ROUND(AVG(score), 2) AS avg_scor
 FROM labeled l JOIN scored s ON l.order_id = s.order_id 
 GROUP BY delivery_group
 ORDER BY avg_score DESC;
+
+-- Result: not late 89,443 orders, avg 4.29 · late 6,381 orders, avg 2.27.
+-- Check: 89,443 + 6,381 = 95,824 = 96,470 (Analysis 4.1) - 646 (5.0b).
 
 
 /* 5.2 · Score by delivery bucket ------------------------------------------
@@ -76,6 +84,12 @@ ORDER BY CASE delivery_status
              WHEN '8+ days late' THEN 4
          END;
 
+-- Result:
+--   early          88,163 orders · avg 4.29 · 9.19% low scores
+--   on time         1,280 orders · avg 4.04 · 12.27%
+--   1-7 days late   3,600 orders · avg 2.72 · 49.36%
+--   8+ days late    2,781 orders · avg 1.70 · 79.18%
+
 
 /* 5.3 · Is it the delay or the state? -------------------------------------
    Claim to test: "customers in some states just give lower scores".
@@ -105,3 +119,8 @@ SELECT  state, avg_score_not_late, avg_score_late,
         avg_score_not_late - avg_score_late AS score_gap
 FROM    state_scores
 ORDER BY score_gap DESC;
+
+-- Result (largest gaps): RJ 4.24 vs 1.91 (gap 2.33) · DF 4.26 vs 1.97 ·
+-- PE 4.30 vs 2.03 · PA 4.15 vs 1.92 · CE 4.24 vs 2.04 · RS · MS (gap 2.07).
+-- Not-late orders score about 4.2-4.4 in these states, including northern
+-- ones like PA and CE, so the low scores come from the delay, not the state.

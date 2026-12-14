@@ -35,6 +35,9 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 8. **Estimates are very conservative:** **91.9% of delivered orders arrive before the estimated date** and only 1.3% on the exact day. About 6.8% are late, and almost half of those (3.0% of all orders) are **8+ days late**. ([analysis 4](sql/analysis/04_delivery_delay.sql))
 9. **Late deliveries hit the North and Northeast:** the 7 slowest states are all in the North/Northeast; delivery to Pará takes **23.7 days** on average, and late orders to Ceará are **15.2 days late**. Distance from São Paulo, where most sellers are, is the likely cause (to be checked with seller location). ([analysis 4](sql/analysis/04_delivery_delay.sql))
 
+10. **Lateness costs about 2 stars:** late orders average **2.27 stars vs 4.29** for orders that are not late. The damage grows with the delay: **49% of orders 1–7 days late and 79% of orders 8+ days late get a 1–2 star review**, against 9% of early orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
+11. **It's the delay, not the region:** in every state with the largest gaps, including northern states such as Pará and Ceará, on-time orders still score about **4.2–4.4**, while late orders fall to about **2**. Customers in the North don't rate lower by default; they receive more late orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
+
 _More insights are added as each analysis is completed._
 
 ## Data model
