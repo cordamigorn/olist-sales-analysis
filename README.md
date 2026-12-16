@@ -38,6 +38,9 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 10. **Lateness costs about 2 stars:** late orders average **2.27 stars vs 4.29** for orders that are not late. The damage grows with the delay: **49% of orders 1–7 days late and 79% of orders 8+ days late get a 1–2 star review**, against 9% of early orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
 11. **It's the delay, not the region:** in every state with the largest gaps, including northern states such as Pará and Ceará, on-time orders still score about **4.2–4.4**, while late orders fall to about **2**. Customers in the North don't rate lower by default; they receive more late orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
 
+12. **Cards drive the business:** credit cards carry **78.5% of payment value** and boleto 18%. Two thirds of card payments are split into installments, and the average payment grows from **96 BRL with no split to 331 BRL with 7–10 installments**, so installments mainly support expensive orders. ([analysis 6](sql/analysis/06_payments.sql))
+13. **Payments reconcile with sales:** for **99.75% of delivered orders**, the amount paid matches item price + freight within 1 BRL. The 246 mismatches, one order missing from the join, and 2 card payments with fewer than 1 installment are flagged for follow-up. ([analysis 6](sql/analysis/06_payments.sql))
+
 _More insights are added as each analysis is completed._
 
 ## Data model
