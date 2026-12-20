@@ -41,6 +41,9 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 12. **Cards drive the business:** credit cards carry **78.5% of payment value** and boleto 18%. Two thirds of card payments are split into installments, and the average payment grows from **96 BRL with no split to 331 BRL with 7–10 installments**, so installments mainly support expensive orders. ([analysis 6](sql/analysis/06_payments.sql))
 13. **Payments reconcile with sales:** for **99.75% of delivered orders**, the amount paid matches item price + freight within 1 BRL. The 246 mismatches, one order missing from the join, and 2 card payments with fewer than 1 installment are flagged for follow-up. ([analysis 6](sql/analysis/06_payments.sql))
 
+14. **97% of customers buy only once:** out of 93,358 customers (by `customer_unique_id`; `customer_id` is new for every order), only **2,801 (3.0%) placed a second delivered order** and 228 a third. ([analysis 7](sql/analysis/07_repeat_customers.sql))
+15. **Repeat customers are worth ~2x, through frequency:** they spend **309 BRL vs 161 BRL** in total, but slightly less per order (146 vs 161). Half of them return **within 30 days**, though the average is 81 days because a few return much later. ([analysis 7](sql/analysis/07_repeat_customers.sql))
+
 _More insights are added as each analysis is completed._
 
 ## Data model
