@@ -33,7 +33,7 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 7. **Revenue concentrates in capitals:** São Paulo city (2.11M BRL) earns about **2x Rio de Janeiro city** and about **10x Campinas**, the second city of its own state, so a pickup point in each state capital would cover most demand. ([analysis 3](sql/analysis/03_state_city_revenue.sql))
 
 8. **Estimates are very conservative:** **91.9% of delivered orders arrive before the estimated date** and only 1.3% on the exact day. About 6.8% are late, and almost half of those (3.0% of all orders) are **8+ days late**. ([analysis 4](sql/analysis/04_delivery_delay.sql))
-9. **Late deliveries hit the North and Northeast:** the 7 slowest states are all in the North/Northeast; delivery to Pará takes **23.7 days** on average, and late orders to Ceará are **15.2 days late**. Distance from São Paulo, where most sellers are, is the likely cause (to be checked with seller location). ([analysis 4](sql/analysis/04_delivery_delay.sql))
+9. **Slow and late are not the same map:** the 6 slowest states are all in the North/Northeast (Pará averages **23.7 days**), and Maranhão, Ceará and Bahia have some of the highest late rates. But **Rio de Janeiro, close to São Paulo, is also about 12% late**, almost twice the 6.8% average and with over 12,000 orders, so distance alone doesn't explain the delays. ([analysis 4](sql/analysis/04_delivery_delay.sql))
 
 10. **Lateness costs about 2 stars:** late orders average **2.27 stars vs 4.29** for orders that are not late. The damage grows with the delay: **49% of orders 1–7 days late and 79% of orders 8+ days late get a 1–2 star review**, against 9% of early orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
 11. **It's the delay, not the region:** in every state with the largest gaps, including northern states such as Pará and Ceará, on-time orders still score about **4.2–4.4**, while late orders fall to about **2**. Customers in the North don't rate lower by default; they receive more late orders. ([analysis 5](sql/analysis/05_delivery_vs_reviews.sql))
@@ -43,7 +43,7 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 
 14. **97% of customers buy only once:** out of 93,358 customers (by `customer_unique_id`; `customer_id` is new for every order), only **2,801 (3.0%) placed a second delivered order** and 228 a third. ([analysis 7](sql/analysis/07_repeat_customers.sql))
 15. **Repeat customers are worth ~2x, through frequency:** they spend **309 BRL vs 161 BRL** in total, but slightly less per order (146 vs 161). Half of them return **within 30 days**, though the average is 81 days because a few return much later. ([analysis 7](sql/analysis/07_repeat_customers.sql))
-16. **Products ship from São Paulo:** sellers in SP make **65% of revenue**, but SP customers account for only about 37%, so most products travel to other states. This supports the distance explanation for late deliveries in the North. ([analysis 8](sql/analysis/08_top_sellers.sql))
+16. **Products ship from São Paulo:** sellers in SP make **65% of revenue**, but SP customers account for only about 37%, so most products travel to other states. This helps explain the long delivery times in the North. ([analysis 8](sql/analysis/08_top_sellers.sql))
 17. **A few sellers carry the marketplace:** the top 10% (297 of 2,970) bring **66% of revenue**. In Bahia the top seller earns about 12x the second one. ([analysis 8](sql/analysis/08_top_sellers.sql))
 
 _More insights are added as each analysis is completed._

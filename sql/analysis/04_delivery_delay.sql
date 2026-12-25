@@ -66,8 +66,8 @@ FROM wout_filter
 ORDER BY avg_delivery_days DESC;
 
 -- Result: 17 states pass the filter. Slowest: PA 23.7 days, MA 21.5,
--- CE 21.2 (late CE orders are 15.2 days late on average). The top 7 are
--- all North/Northeast states, far from São Paulo.
+-- CE 21.2 (late CE orders are 15.2 days late on average). The 6
+-- slowest are all North/Northeast states, far from São Paulo (7th is MT).
 
 
 /* 4.4 · Delivery buckets (CASE WHEN) ------------------------------------
