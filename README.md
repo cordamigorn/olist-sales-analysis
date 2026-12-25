@@ -14,7 +14,7 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 
 ![Delivery and Satisfaction dashboard: orders and average review by delivery status, late delivery rate by state](dashboard/delivery_satisfaction.png)
 
-Built in Power BI on a star-schema style model, with DAX measures for revenue, orders, average order value and late delivery rate. A date slicer filters the Sales Overview page. The dashboard figures were checked against the SQL results.
+Built in Power BI on a star-schema style model, with DAX measures for revenue, orders, average order value and late delivery rate. A date slicer filters the Sales Overview page. The dashboard figures were checked against the SQL results. [Download the .pbix file](dashboard/olist_dashboard.pbix) to explore it in Power BI Desktop.
 
 ## Highlights
 
@@ -81,7 +81,7 @@ sql/
     06_payments.sql
     07_repeat_customers.sql
     08_top_sellers.sql
-dashboard/                      # Power BI dashboard screenshots
+dashboard/                      # Power BI file (.pbix) and screenshots
 docs/erd.png                    # ER diagram
 practice/                       # SQL warm-up exercises
 ```
