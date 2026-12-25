@@ -43,6 +43,8 @@ An end-to-end analysis of **~100,000 real orders** from Olist, a Brazilian e-com
 
 14. **97% of customers buy only once:** out of 93,358 customers (by `customer_unique_id`; `customer_id` is new for every order), only **2,801 (3.0%) placed a second delivered order** and 228 a third. ([analysis 7](sql/analysis/07_repeat_customers.sql))
 15. **Repeat customers are worth ~2x, through frequency:** they spend **309 BRL vs 161 BRL** in total, but slightly less per order (146 vs 161). Half of them return **within 30 days**, though the average is 81 days because a few return much later. ([analysis 7](sql/analysis/07_repeat_customers.sql))
+16. **Products ship from São Paulo:** sellers in SP make **65% of revenue**, but SP customers account for only about 37%, so most products travel to other states. This supports the distance explanation for late deliveries in the North. ([analysis 8](sql/analysis/08_top_sellers.sql))
+17. **A few sellers carry the marketplace:** the top 10% (297 of 2,970) bring **66% of revenue**. In Bahia the top seller earns about 12x the second one. ([analysis 8](sql/analysis/08_top_sellers.sql))
 
 _More insights are added as each analysis is completed._
 
